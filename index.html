@@ -1,16 +1,78 @@
 <!DOCTYPE html>
-<html><head>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>نڤیسینگه ها ابراهیم</title>
 <link rel="stylesheet" href="style.css">
+<style id="pure-black-theme">
+  html,
+  body {
+    margin: 0 !important;
+    min-height: 100% !important;
+    background-color: #030407 !important;
+    background-image: radial-gradient(ellipse 80% 45% at 50% 0%, #0b2466 0%, #050a18 55%, #030407 100%) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    font: 16px/1.4 "Segoe UI","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+    color: #ffe566;
+    overflow-x: hidden;
+  }
+
+  #menu,
+  #crypto {
+    max-width: 860px;
+    margin: 1.5rem auto;
+    padding: 1.75rem 2rem;
+    text-align: center;
+    background: rgba(5, 10, 24, 0.72);
+    border: 2px solid #2a5fd4;
+    border-radius: 26px;
+  }
+
+  #crypto {
+    display: none;
+  }
+
+  hr {
+    border: 0;
+    height: 2px;
+    background: rgba(255, 229, 102, 0.45);
+    margin: 1rem auto;
+    max-width: 860px;
+  }
+
+  .mainContainer,
+  #initial-screen,
+  #exploit-main-screen,
+  .bg-gray-900,
+  .bg-gray-800,
+  .bg-gray-700\/60,
+  .bg-gray-700 {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  #choosejb-initial,
+  #exploit-status-panel,
+  #payloadsSection,
+  #DebugConsole,
+  .tabs {
+    border: 1px solid #222222 !important;
+  }
+</style>
 </head>
 <body>
 <script>
-var histlength=history.length;history.go(-histlength 2);
+var histlength = history.length;
+if (histlength > 2) {
+  history.go(-(histlength - 2));
+}
 </script>
-<h1 id=msgs>نڤیسینگه ها ابراهیم</h1>
+<h1 id="msgs">نڤیسینگه ها ابراهیم</h1>
 <hr>
 <br>
-<div id=menu>
+<div id="menu">
 <h1 style="font-size: 18px;color: yellow;">Select Your Firmware</h1>
 <button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
 <button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
@@ -25,7 +87,7 @@ var histlength=history.length;history.go(-histlength 2);
 <button class="btn btn-onln" onmouseover="msgs.innerHTML='If you like my work you can support me with a donation.'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="donations()" style="margin-top: 137px;margin-bottom: 77px;width: 468px;"> For Donations (Only in Cryptocurrencies) </button>
 <h1 style="margin-top: 78px;">Designed by:<a href="https://twitter.com/GamerHack93" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@GamerHack93</a>A special thanks to all the devs on the scene.</h1>
 </div>
-<div id=crypto>
+<div id="crypto">
 <h1 style="font-size: 18px;color: yellow;">Donate with Bitcoin (BTC):</h1>
 <img src="btc.jpg" width="150" height="150">
 <br>
@@ -37,13 +99,14 @@ var histlength=history.length;history.go(-histlength 2);
 <button class="btn" onclick="load_menu()"> Return </button>
 </div>
 <script>
-function donations(){
-document.getElementById("crypto").style.display = "block";
-document.getElementById("menu").style.display = "none";
+function donations() {
+  document.getElementById("crypto").style.display = "block";
+  document.getElementById("menu").style.display = "none";
 }
-function load_menu(){
-document.getElementById("menu").style.display = "block";
-document.getElementById("crypto").style.display = "none";
+function load_menu() {
+  document.getElementById("menu").style.display = "block";
+  document.getElementById("crypto").style.display = "none";
+}
 </script>
 </body>
 </html>
