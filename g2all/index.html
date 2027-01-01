@@ -73,6 +73,53 @@ msgs.innerHTML = '<strong style="font-size: 1.5em;">5.05 to 14.02</strong>';
 <!-- Footer Attribution -->
 <footer id="site-footer" class="text-center text-xs py-4 bg-gray-900 font-semibold">
   <span style="color: #ef4444 !important;">Created By</span>
+
+    <div id="msgs"></div>
+
+<style>
+  .neon-card {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    background: #141218;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+
+  .neon-brand {
+    font-size: 1.8em;
+    color: #e8f8ff;
+    text-shadow:
+      0 0 6px #ffffff,
+      0 0 14px #38bdf8,
+      0 0 28px #0284c7,
+      0 0 52px #0369a1;
+  }
+
+  .neon-phone {
+    font-size: 1.5em;
+    color: #ffe6f4;
+    text-shadow:
+      0 0 6px #ffffff,
+      0 0 14px #ff2a9d,
+      0 0 30px #ec4899,
+      0 0 56px #be185d;
+  }
+</style>
+
+<script>
+  const msgs = document.getElementById("msgs");
+  msgs.innerHTML = `
+    <div class="neon-card">
+      <span class="neon-brand">Korek</span>
+      <span class="neon-phone">0750 4058639</span>
+    </div>
+  `;
+</script>
   <span style="color: #ffffff !important;">IBRAHIM</span>
   <span style="color: #facc15 !important;">Pro-Kurdish</span>
 </footer>
