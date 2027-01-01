@@ -99,5 +99,85 @@ function load_menu() {
   document.getElementById("crypto").style.display = "none";
 }
 </script>
+<script>
+(function () {
+  const msgs = document.getElementById("msgs");
+  const uaFull = navigator.userAgent || "";
+  const match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+  const isPS4 = match !== null;
+  const fwVersion = isPS4 ? match[1] : "Unknown";
+
+  function parseFw(ver) {
+    const parts = ver.split(".").map((n) => parseInt(n, 10) || 0);
+    return (parts[0] || 0) * 10000 + (parts[1] || 0) * 100 + (parts[2] || 0);
+  }
+
+  function setMessage(html) {
+    if (msgs) msgs.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+  }
+
+  function onScriptError() {
+    setMessage("Content not Found! - Clear Browser Data and Re-Install Cache ...");
+  }
+
+  function loadScript(src, options = {}) {
+    const script = document.createElement("script");
+    script.src = src;
+    if (options.type) script.type = options.type;
+    script.onerror = onScriptError;
+    if (options.onload) script.onload = options.onload;
+    document.head.appendChild(script);
+  }
+
+  if (!isPS4) {
+    setMessage('<strong style="font-size: 1.5em;">5.05 to 14.02</strong>');
+    return;
+  }
+
+  const fw = parseFw(fwVersion);
+  const is50x = fw === parseFw("5.05") || fw === parseFw("5.07");
+  const is700to852 = fw >= parseFw("7.00") && fw <= parseFw("8.52");
+  const is900to1402 = fw >= parseFw("9.00") && fw <= parseFw("14.02");
+
+  const appCache = window.applicationCache;
+  const isUncached = appCache && appCache.status === appCache.UNCACHED;
+
+  if (isUncached) {
+    if (is50x) return window.location.replace("cache505.html");
+    if (is700to852) return window.location.replace("cache700.html");
+    if (is900to1402) return window.location.replace("cachewobkot.html");
+    setMessage('Unsupported Firmware: <span style="color: red;">' + escapeHtml(fwVersion) + "</span>");
+    return;
+  }
+
+  if (is50x) {
+    loadScript("505/exploit.js");
+  } else if (is700to852) {
+    loadScript("700/alert.js", { type: "module" });
+  } else if (is900to1402) {
+    loadScript("wobkot/main.js", {
+      onload: () => {
+        if (typeof window.main === "function") {
+          setTimeout(() => window.main(), 100);
+        } else {
+          setMessage("Exploit entry point not found.");
+        }
+      }
+    });
+  } else {
+    setMessage('Unsupported Firmware: <span style="color: red;">' + escapeHtml(fwVersion) + "</span>");
+  }
+})();
+</script>
 </body>
 </html>
