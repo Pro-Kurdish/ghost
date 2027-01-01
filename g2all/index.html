@@ -1,79 +1,136 @@
 <!DOCTYPE html>
-<html>
+<html lang="ckb" dir="rtl">
 <head>
-<title>نڤیسینگه ها ابراهیم</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>نڤیسینگه ها ابراهیم</title>
+  <link rel="stylesheet" href="style.css">
+  <style id="pure-black-theme">
+    html,
+    body {
+      margin: 0 !important;
+      min-height: 100% !important;
+      background-color: #030407 !important;
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, #0b2466 0%, #050a18 55%, #030407 100%) !important;
+      background-repeat: no-repeat !important;
+      background-attachment: fixed !important;
+      font: 16px/1.4 "Segoe UI","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+      color: #ffe566;
+      overflow-x: hidden;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: rgba(255, 229, 102, 0.45);
+      margin: 1rem auto;
+      max-width: 860px;
+    }
+
+    .mainContainer,
+    #initial-screen,
+    #exploit-main-screen,
+    .bg-gray-900,
+    .bg-gray-800,
+    .bg-gray-700\/60,
+    .bg-gray-700 {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    #choosejb-initial,
+    #exploit-status-panel,
+    #payloadsSection,
+    #DebugConsole,
+    .tabs {
+      border: 1px solid #222222 !important;
+    }
+  </style>
 </head>
 <body>
-<script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
+  <main>
+    <h1 style="font-size: 6rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 10px #00e5ff, 0 0 24px #00e5ff, 0 0 48px rgba(0, 229, 255, 0.7);">
+      نڤیسینگه ها ابراهیم
+    </h1>
+    <hr>
+    <h1 id="msgs" style="font-size: 30px; margin-top: 77px; margin-bottom: 455px;">
+      Loading GoldHEN v2.4b19.3... Please Wait
+    </h1>
+  </main>
 
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
+  <footer id="site-footer" dir="ltr" class="text-center text-xs py-4 bg-gray-900 font-semibold">
+    <span style="color: #ef4444 !important;">Created By</span>
+    <span style="color: #ffffff !important;">IBRAHIM</span>
+    <span style="color: #facc15 !important;">Pro-Kurdish</span>
+  </footer>
 
-if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-msgs.innerHTML = '<strong style="font-size: 1.5em;">5.05 to 14.02</strong>';
-    });
-} else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    main();
-                }, 100);
-            };
-            document.head.appendChild(script);
-        }
-    }
-}
-</script>
-<h1 style="font-size: 6rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 10px #00e5ff, 0 0 24px #00e5ff, 0 0 48px rgba(0, 229, 255, 0.7);">نڤیسینگه ها ابراهیم</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
-<script>
-</script>
+  <script>
+    (function () {
+      const msgs = document.getElementById("msgs");
+      const uaFull = navigator.userAgent || "";
+      const match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+      const isPS4 = match !== null;
+      const fwVersion = isPS4 ? match[1] : "Unknown";
+
+      function parseFw(ver) {
+        const parts = ver.split(".").map((n) => parseInt(n, 10) || 0);
+        return (parts[0] || 0) * 10000 + (parts[1] || 0) * 100 + (parts[2] || 0);
+      }
+
+      function setMessage(html) {
+        if (msgs) msgs.innerHTML = html;
+      }
+
+      function onScriptError() {
+        setMessage("Content not Found! - Clear Browser Data and Re-Install Cache ...");
+      }
+
+      function loadScript(src, options = {}) {
+        const script = document.createElement("script");
+        script.src = src;
+        if (options.type) script.type = options.type;
+        script.onerror = onScriptError;
+        if (options.onload) script.onload = options.onload;
+        document.head.appendChild(script);
+      }
+
+      if (!isPS4) {
+        setMessage('<strong style="font-size: 1.5em;">5.05 to 14.02</strong>');
+        return;
+      }
+
+      const fw = parseFw(fwVersion);
+      const is50x = fw === parseFw("5.05") || fw === parseFw("5.07");
+      const is700to852 = fw >= parseFw("7.00") && fw <= parseFw("8.52");
+      const is900to1402 = fw >= parseFw("9.00") && fw <= parseFw("14.02");
+
+      const appCache = window.applicationCache;
+      const isUncached = appCache && appCache.status === 0;
+
+      if (isUncached) {
+        if (is50x) return window.location.replace("cache505.html");
+        if (is700to852) return window.location.replace("cache700.html");
+        if (is900to1402) return window.location.replace("cachewobkot.html");
+        setMessage('Unsupported Firmware: <span style="color: red;">' + fwVersion + "</span>");
+        return;
+      }
+
+      if (is50x) {
+        loadScript("505/exploit.js");
+      } else if (is700to852) {
+        loadScript("700/alert.js", { type: "module" });
+      } else if (is900to1402) {
+        loadScript("wobkot/main.js", {
+          onload: () => {
+            if (typeof window.main === "function") {
+              setTimeout(() => window.main(), 100);
+            }
+          }
+        });
+      } else {
+        setMessage('Unsupported Firmware: <span style="color: red;">' + fwVersion + "</span>");
+      }
+    })();
+  </script>
 </body>
 </html>
-
-<!-- Footer Attribution -->
-<footer id="site-footer" class="text-center text-xs py-4 bg-gray-900 font-semibold">
-  <span style="color: #ef4444 !important;">Created By</span>
-  <span style="color: #ffffff !important;">IBRAHIM</span>
-  <span style="color: #facc15 !important;">Pro-Kurdish</span>
-</footer>
-    </main>
